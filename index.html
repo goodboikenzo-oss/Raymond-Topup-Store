@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raymond Topup Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#09070f;color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:20px;background:#120c20;
+  border-bottom:1px solid #392052;
+  display:flex;justify-content:space-between;
+  align-items:center;
+}
+.logo{font-size:20px;font-weight:900;color:#c084fc}
+.logo span{color:white}
+nav a{color:#ddd;text-decoration:none;margin-left:12px;font-size:13px}
+.hero{text-align:center;padding:55px 18px 35px}
+.hero h1{font-size:34px;margin-bottom:12px}
+.hero h1 span{color:#c084fc}
+.hero p{color:#aaa;font-size:14px}
+.tag{
+  display:inline-block;margin-bottom:18px;
+  padding:7px 13px;border-radius:20px;
+  background:#28163d;color:#d8b4fe;font-size:12px;
+}
+.container{max-width:950px;margin:auto;padding:20px}
+h2{font-size:23px;margin:20px 0}
+.games{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px
+}
+.game{
+  background:#171020;border:1px solid #39234d;
+  border-radius:14px;padding:20px 8px;
+  text-align:center;cursor:pointer;
+  transition:.2s;
+}
+.game.active{border:2px solid #a855f7;background:#261438}
+.game .emoji{font-size:34px;margin-bottom:10px}
+.game h3{font-size:13px}
+.packages{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px
+}
+.package{
+  background:#171020;border:1px solid #382447;
+  border-radius:12px;padding:17px;
+  cursor:pointer;text-align:center;
+}
+.package.active{border:2px solid #a855f7;background:#29153d}
+.package strong{display:block;font-size:16px;margin-bottom:7px}
+.package small{color:#c084fc}
+form{
+  background:#171020;padding:20px;
+  border:1px solid #39234d;border-radius:15px;
+  margin-top:25px;
+}
+label{display:block;margin:15px 0 7px;font-size:13px;color:#ddd}
+input,select{
+  width:100%;padding:14px;border-radius:9px;
+  border:1px solid #443052;background:#0d0914;
+  color:white;font-size:15px;
+}
+button{
+  border:0;border-radius:10px;padding:15px;
+  background:linear-gradient(90deg,#7e22ce,#a855f7);
+  color:white;font-size:15px;font-weight:bold;
+  width:100%;margin-top:20px;cursor:pointer;
+}
+.summary{
+  background:#261438;padding:15px;
+  border-radius:10px;margin-top:15px;
+  color:#e9d5ff;font-size:14px;
+}
+footer{text-align:center;padding:30px;color:#888;font-size:12px}
+@media(max-width:420px){
+  .hero h1{font-size:29px}
+  nav a{margin-left:5px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">RAYMOND <span>TOPUP</span></div>
+  <nav>
+    <a href="#games">Games</a>
+    <a href="#order">Order</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="tag">✦ PREMIUM GAMING STORE ✦</div>
+  <h1>LEVEL UP YOUR <span>GAME.</span></h1>
+  <p>Fast Gaming Top-Ups | Secure Ordering | Nepal</p>
+</section>
+
+<main class="container">
+  <section id="games">
+    <h2>🎮 Select Your Game</h2>
+    <div class="games">
+      <div class="game active" data-game="Free Fire" onclick="chooseGame(this)">
+        <div class="emoji">🔥</div><h3>FREE FIRE</h3>
+      </div>
+      <div class="game" data-game="PUBG Mobile" onclick="chooseGame(this)">
+        <div class="emoji">🎯</div><h3>PUBG UC</h3>
+      </div>
+      <div class="game" data-game="Roblox" onclick="chooseGame(this)">
+        <div class="emoji">🟥</div><h3>ROBLOX</h3>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>💎 Select Package</h2>
+    <div class="packages" id="packages"></div>
+  </section>
+
+  <section id="order">
+    <h2>📦 Place Your Order</h2>
+    <form onsubmit="placeOrder(event)">
+      <label>Selected Game</label>
+      <input id="gameName" readonly value="Free Fire">
+
+      <label>Selected Package</label>
+      <input id="packageName" readonly placeholder="Choose a package">
+
+      <label>Your Player ID / User ID</label>
+      <input id="playerId" required placeholder="Enter your game ID">
+
+      <label>Your Name</label>
+      <input id="customerName" required placeholder="Enter your name">
+
+      <label>Payment Method</label>
+      <select id="payment">
+        <option>eSewa</option>
+        <option>Khalti</option>
+      </select>
+
+      <div class="summary" id="summary">
+        Total: NPR 0
+      </div>
+
+      <button type="submit">CONTINUE TO ORDER →</button>
+      <p style="color:#999;font-size:11px;margin-top:12px">
+        Demo checkout only. Payment and delivery are not connected yet.
+      </p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  © 2026 RAYMOND TOPUP STORE<br><br>
+  POWERED BY GAMERS 💜
+</footer>
+
+<script>
+const products = {
+  "Free Fire":[
+    ["100 Diamonds","Set price"],
+    ["310 Diamonds","Set price"],
+    ["520 Diamonds","Set price"],
+    ["1060 Diamonds","Set price"],
+    ["2180 Diamonds","Set price"],
+    ["5600 Diamonds","Set price"]
+  ],
+  "PUBG Mobile":[
+    ["60 UC","Set price"],
+    ["325 UC","Set price"],
+    ["660 UC","Set price"],
+    ["1800 UC","Set price"],
+    ["3850 UC","Set price"],
+    ["8100 UC","Set price"]
+  ],
+  "Roblox":[
+    ["80 Robux","Set price"],
+    ["160 Robux","Set price"],
+    ["400 Robux","Set price"],
+    ["800 Robux","Set price"],
+    ["1700 Robux","Set price"]
+  ]
+};
+
+let selectedGame="Free Fire";
+let selectedPackage="";
+
+function chooseGame(element){
+  document.querySelectorAll(".game").forEach(g=>g.classList.remove("active"));
+  element.classList.add("active");
+  selectedGame=element.dataset.game;
+  selectedPackage="";
+  document.getElementById("gameName").value=selectedGame;
+  document.getElementById("packageName").value="";
+  showPackages();
+}
+
+function showPackages(){
+  const area=document.getElementById("packages");
+  area.innerHTML="";
+  products[selectedGame].forEach(item=>{
+    const div=document.createElement("div");
+    div.className="package";
+    div.innerHTML="<strong>"+item[0]+"</strong><small>"+item[1]+"</small>";
+    div.onclick=()=>{
+      document.querySelectorAll(".package").forEach(p=>p.classList.remove("active"));
+      div.classList.add("active");
+      selectedPackage=item[0];
+      document.getElementById("packageName").value=selectedPackage;
+    };
+    area.appendChild(div);
+  });
+}
+
+function placeOrder(event){
+  event.preventDefault();
+  if(!selectedPackage){
+    alert("Please select a package first!");
+    return;
+  }
+  alert("Your demo order is ready! Real checkout will be connected in the next development step.");
+}
+
+showPackages();
+</script>
+</body>
+</html>
